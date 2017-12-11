@@ -90,7 +90,7 @@ beat 60
 turtle1 $ forward
 turtle2 $ backward
 ```
-<img src='./images/tutorial2.png' width='350'> <img src='./images/tutorial3.png' width='350'>
+![](./images/tutorial2.png){width=350px}\ ![](./images/tutorial3.png){width=350px}
 
 
 ## Rotational movement
@@ -102,7 +102,7 @@ beat 60
 turtle1 $ right
 turtle2 $ halfleft
 ```
-<img src='./images/tutorial4.png' width='350'> <img src='./images/tutorial5.png' width='350'>
+![](./images/tutorial4.png){width=350px}\ ![](./images/tutorial5.png){width=350px}\
 
 # Composing movements
 
@@ -125,7 +125,7 @@ beat 60
 turtle1 $ forward right forward
 ```
 
-<img src='./images/tutorial6.png' width='350'>
+![](./images/tutorial6.png){width=350px}\
 
 ## Sequenced movements
 
@@ -169,7 +169,7 @@ beat 60
 
 turtle1 $ forward || right
 ```
-<img src='./images/tutorial7.png' width='350'>
+![](./images/tutorial7.png){width=350px}\
 
 We can combine the sequence and parallel functionality to move in an 'S' shape in one beat:
 
@@ -178,7 +178,7 @@ beat 60
 
 turtle1 $ [forward forward] || [right left]
 ```
-<img src='./images/tutorial8.png' width='350'>
+![](./images/tutorial8.png){width=350px}\
 
 # Other functions
 
@@ -199,7 +199,7 @@ beat 60
 turtle1 $ repeat (forward || right)
 turtle2 $ repeat (forward || left)
 ```
-<img src='./images/tutorial9.png' width='350'>
+![](./images/tutorial9.png){width=350px}\
 
 The following will make turtle1 and turtle2 both move in a square then stop:
 
@@ -208,7 +208,7 @@ beat 60
 
 turtle1 turtle2 $ repeat 4 [forward right]
 ```
-<img src='./images/tutorial10.png' width='350'> <img src='./images/tutorial11.png' width='350'>
+![](./images/tutorial10.png){width=350px}\ ![](./images/tutorial11.png){width=350px}\
 
 ## Retrograde
 
@@ -225,7 +225,7 @@ beat 60
 
 turtle1 $ retrograde (forward right backward)
 ```
-<img src='./images/tutorial12.png' width='350'> <img src='./images/tutorial13.png' width='350'>
+![](./images/tutorial12.png){width=350px} ![](./images/tutorial13.png){width=350px}\
 
 ## Reverse
 
@@ -242,7 +242,7 @@ beat 60
 
 turtle1 $ reverse (halfright forward halfleft)
 ```
-<img src='./images/tutorial14.png' width='350'>
+![](./images/tutorial14.png){width=350px}\
 
 ## Reflect
 
@@ -259,7 +259,7 @@ beat 60
 
 turtle1 $ reflect XZ (repeat (forward || right))
 ```
-<img src='./images/tutorial15.png' width='350'> <img src='./images/tutorial16.png' width='350'>
+![](./images/tutorial15.png){width=350px}\ ![](./images/tutorial16.png){width=350px}\
 
 # Example programs
 
