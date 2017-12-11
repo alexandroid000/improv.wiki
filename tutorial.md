@@ -22,8 +22,7 @@ stack exec -- improv-exe &
 
 Which will result in a robot called 'turtle1' facing right, a robot called 'turtle2' facing down, and a robot called 'turtle3' facing left.
 
-
-![](images/tutorial1.png){width=350px}\
+![tutorial1](./images/tutorial1.png)
 
 
 If you wanted to have just the one turtle, your file might look something like this:
