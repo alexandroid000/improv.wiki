@@ -89,7 +89,7 @@ beat 60
 turtle1 $ forward
 turtle2 $ backward
 ```
-![](./images/tutorial2.png){width=350px}\ ![](./images/tutorial3.png){width=350px}
+![](./images/tutorial2.png)\ ![](./images/tutorial3.png)\
 
 
 ## Rotational movement
@@ -101,7 +101,7 @@ beat 60
 turtle1 $ right
 turtle2 $ halfleft
 ```
-![](./images/tutorial4.png){width=350px}\ ![](./images/tutorial5.png){width=350px}\
+![](./images/tutorial4.png)\ ![](./images/tutorial5.png)\
 
 # Composing movements
 
@@ -124,7 +124,7 @@ beat 60
 turtle1 $ forward right forward
 ```
 
-![](./images/tutorial6.png){width=350px}\
+![](./images/tutorial6.png)\
 
 ## Sequenced movements
 
@@ -168,7 +168,7 @@ beat 60
 
 turtle1 $ forward || right
 ```
-![](./images/tutorial7.png){width=350px}\
+![](./images/tutorial7.png)\
 
 We can combine the sequence and parallel functionality to move in an 'S' shape in one beat:
 
@@ -177,7 +177,7 @@ beat 60
 
 turtle1 $ [forward forward] || [right left]
 ```
-![](./images/tutorial8.png){width=350px}\
+![](./images/tutorial8.png)\
 
 # Other functions
 
@@ -198,7 +198,7 @@ beat 60
 turtle1 $ repeat (forward || right)
 turtle2 $ repeat (forward || left)
 ```
-![](./images/tutorial9.png){width=350px}\
+![](./images/tutorial9.png)\
 
 The following will make turtle1 and turtle2 both move in a square then stop:
 
@@ -207,7 +207,7 @@ beat 60
 
 turtle1 turtle2 $ repeat 4 [forward right]
 ```
-![](./images/tutorial10.png){width=350px}\ ![](./images/tutorial11.png){width=350px}\
+![](./images/tutorial10.png)\ ![](./images/tutorial11.png)\
 
 ## Retrograde
 
@@ -224,7 +224,7 @@ beat 60
 
 turtle1 $ retrograde (forward right backward)
 ```
-![](./images/tutorial12.png){width=350px} ![](./images/tutorial13.png){width=350px}\
+![](./images/tutorial12.png) ![](./images/tutorial13.png)\
 
 ## Reverse
 
@@ -241,7 +241,7 @@ beat 60
 
 turtle1 $ reverse (halfright forward halfleft)
 ```
-![](./images/tutorial14.png){width=350px}\
+![](./images/tutorial14.png)\
 
 ## Reflect
 
@@ -258,7 +258,7 @@ beat 60
 
 turtle1 $ reflect XZ (repeat (forward || right))
 ```
-![](./images/tutorial15.png){width=350px}\ ![](./images/tutorial16.png){width=350px}\
+![](./images/tutorial15.png)\ ![](./images/tutorial16.png)\
 
 # Example programs
 
