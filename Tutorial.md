@@ -1,64 +1,16 @@
-This tutorial will outline the movements and functions available in Improv and help get you started on creating your own dances!
-
-# Initial setup
-
-You will need to define beforehand any additional robots (other than the first) you want to use, which is done by editing your mkDance file. The first robot is called 'turtle1', and you can add additional robots by adding lines following the format below to the mkDance file: 
-
-```
-rosservice call /spawn POSX POSY ROTATION
-```
-
-So your mkDance file might look something like this:
-
-```
-echo "killing old node"
-pkill improv-exe
-echo "running new node"
-#rosservice call /reset
-rosservice call /spawn 5.5 7 1.57 "turtle2"
-rosservice call /spawn 5.5 8.5 3.14 "turtle3"
-stack exec -- improv-exe &
-```
-
-Which will result in a robot called 'turtle1' facing right, a robot called 'turtle2' facing down, and a robot called 'turtle3' facing left.
-
-![tutorial1](./images/tutorial1.png)
-
-
-If you wanted to have just the one turtle, your file might look something like this:
-
-```
-echo "killing old node"
-pkill improv-exe
-echo "running new node"
-#rosservice call /reset
-stack exec -- improv-exe &
-
-```
-
-You can also comment and uncomment the line below depending on whether you want the simulation to reset or continue when you edit and save the test.imp file:
-
-```
-rosservice call /reset
-```
-
-You will also need to add any robot names to the src/Parser.hs file by editing the following line:
-
-```
-channelNames = Map.fromList [("turtle1", core)]
-```
-
-So for example, if you wanted to add a turtle called 'turtle2' and a turtle called 'turtle3', you would want to edit the line as follows:
-
-```
-channelNames = Map.fromList [("turtle1", core),("turtle2", core),("turtle3", core)]
-```
-
-You could then use these names to refer to the robot when writing your Improv code.
+This tutorial will outline the movements and functions available in Improv and
+help get you started on creating your own dances!
 
 # Basic Movements 
+
 ## Dance speed
-Movement in Improv is defined in terms of beat. You will thus first need to define the beats per minute that you want your dance to execute in at the top of your file. For example, if you want your dance to run at 60 beats per minute (1 per second), your file would start as follows:
+
+Movement in Improv is defined in terms of beat: one top-level movement will
+take one beat to execute (movements can also be compressed within one beat). A
+higher number of beats per minute means the robot will move faster.
+
+For example, if you want your dance to run at 60 beats per minute (one movement
+per second), your file would start as follows:
 
 ```
 beat 60
@@ -66,34 +18,40 @@ beat 60
 
 ## Command Format
 
-For all movement, you must specify the robot(s) the dance is being defined for with the format below:
+For all movements, you must specify the robot(s) the dance is being defined for 
+with the format below:
 
 ```
 robotName1 robotName2 ... robotNameN $ dance
 ```
 
-You can assign a dance to a variable as follows:
+You can assign dances to a variable with the equals sign, such as
 
 ```
-varName = dance
+myFancyDance = left right left right
+turtle1 $ myFancyDance
 ```
-
-Example code making this more clear can be seen in the following sections.
 
 ## Linear Movement
-There are currently two basic linear movements in Improv: **forward** and **backward**. The below will cause turtle1 to move forward for one beat and turtle2 to move backward for one beat. 
+
+There are currently two basic linear movements in Improv: **forward** and
+**backward**. To make `turtle1` move forward for one beat and 
+backward for one beat, try running:
 
 ```
 beat 60
 
-turtle1 $ forward
-turtle2 $ backward
+turtle1 $ forward backward
 ```
 ![](./images/tutorial2.png)\ ![](./images/tutorial3.png)\
 
 
 ## Rotational movement
-There are currently four rotational movements in Improv: **right** and **left**, corresponding to 90 degree rotations, and **halfright** and **halfleft**, corresponding to 45 degree rotations. The below will cause turtle1 to rotate right and turtle2 to rotate halfleft.
+
+There are currently four rotational movements in Improv: **right** and **left**,
+corresponding to 90 degree rotations, and **halfright** and **halfleft**,
+corresponding to 45 degree rotations. The below will cause turtle1 to rotate
+right and turtle2 to rotate halfleft.
 
 ```
 beat 60
@@ -259,6 +217,73 @@ beat 60
 turtle1 $ reflect XZ (repeat (forward || right))
 ```
 ![](./images/tutorial15.png)\ ![](./images/tutorial16.png)\
+
+# Multiple Turtles
+
+To define any additional robots, you will need to edit the file `mkDance` in
+the `improv` folder you cloned. The first robot is called `turtle1`, and you can add
+additional robots by adding lines following the format below to the `mkDance`
+file:
+
+```
+rosservice call /spawn POSX POSY ROTATION
+```
+
+So your mkDance file might look something like this:
+
+```
+echo "killing old node"
+pkill improv-exe
+echo "running new node"
+#rosservice call /reset
+rosservice call /spawn 5.5 7 1.57 "turtle2"
+rosservice call /spawn 5.5 8.5 3.14 "turtle3"
+stack exec -- improv-exe &
+```
+
+Which will result in a robot called `turtle1` facing right, a robot called `turtle2` facing down, and a robot called `turtle3` facing left.
+
+![tutorial1](./images/tutorial1.png)
+
+
+If you wanted to have just the one turtle, your file might look something like this:
+
+```
+echo "killing old node"
+pkill improv-exe
+echo "running new node"
+#rosservice call /reset
+stack exec -- improv-exe &
+
+```
+
+You can also comment and uncomment the line `rosservice call /reset`
+below depending on whether you want the simulation to reset or continue 
+when you edit and save the `userinstructions` file:
+
+If you make new robot names other than `turtle1`, `turtle2`, or `turtle3`,
+you will need to add the names to the `src/Parser.hs` file by editing the 
+following line:
+
+```
+channelNames = Map.fromList [
+                ("turtle1", core)
+              , ("turtle2", core)
+              , ("turtle3", core)]
+```
+
+So for example, if you wanted to add a robot named `peanut`, this line would
+become:
+
+```
+channelNames = Map.fromList [
+                ("turtle1", core)
+              , ("turtle2", core)
+              , ("turtle3", core)
+              , ("peanut", core)]
+```
+
+You could then use `peanut` to refer to a robot when writing your Improv code.
 
 # Example programs
 
