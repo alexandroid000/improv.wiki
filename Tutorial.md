@@ -46,7 +46,7 @@ spin = left left left left
 turtle1 $ spin right
 ```
 
-# Composing movements
+# Combining movements
 
 
 We've already seen that by listing movements with a space in between, they'll be
@@ -106,7 +106,7 @@ turtle1 $ [forward forward] || [right left]
 
 ![](./images/tutorial8.png)\
 
-# Other functions
+# Transforming Movements
 
 You can add parenthesis to make things easier to keep track of. This can be
 especially helpful for grouping movements to do them in parallel:
@@ -146,37 +146,30 @@ turtle1 turtle2 $ repeat 4 [forward right]
 
 ## Retrograde
 
-The **retrograde** function will flip the directions of all movements, e.g. forward becomes backward, right becomes left, etc.
+The **retrograde** function will cause the robot to trace the original trajectory, but in the opposite
+direction, like rewinding a video.
 
-```
-retrograde dance
-```
-
-For example, the following will make turtle1 move backwards, turn left, then move forward:
+For example, the following will make turtle1 move right, then left, then
+backward:
 
 ```
 beat 60
 
-turtle1 $ retrograde (forward right backward)
+turtle1 $ retrograde (forward right left)
 ```
-![](./images/tutorial12.png) ![](./images/tutorial13.png)\
 
 ## Reverse
 
 The **reverse** function will reverse the order that movements occur in.
 
-```
-reverse dance
-```
-
-For example, the following will make turtle1 move halfleft, then forward, then halfright:
+For example, the following will make turtle1 move left, then right, then
+forward:
 
 ```
 beat 60
 
-turtle1 $ reverse (halfright forward halfleft)
+turtle1 $ reverse (forward right left)
 ```
-![](./images/tutorial14.png)\
 
 ## Reflect
 
