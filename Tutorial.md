@@ -19,27 +19,31 @@ turtle1 $ left right left
 ```
 
 `beat 60` tells the system how fast to perform movements. Try changing the
-number and seeing what happens.
+number and seeing what happens!
 
-The basic movements, like `right` and `left`, are hard-coded! All the available
-movements are `left`, `right`, `halfleft`, `halfright`, `forward`, `backward`, and
-`rest`.
+The basic movements, like `right` and `left`, are *hard-coded*: they translate
+into control instructions for the robot. All the basic movement available,
+which we call *motion primitives*, are `left`, `right`, `halfleft`, `halfright`, 
+`forward`, `backward`, and `rest`.
 
-Okay, but how do we do more with the robot than just telling it to move left,
-right, forward and backward?
-
-The answer is by *combining* and *transforming* movements!
+We can take these motion primitives and make them into more exciting movement
+sequences by *combining* and *transforming* movements!
 
 # Variables
 
-You can assign dances to a variable with the equals sign, such as
+If you want to make your own motion primitives, you can store a movement
+sequence in a *variable* with the equals sign.
+
+For example, if we want `spin` to cause the robot to spin in place once, we can
+write
 
 ```
 spin = left left left left
 turtle1 $ spin
 ```
 
-You can then use these variable names like you would regular movements:
+You can then use these variable names like you would regular movement
+primitives:
 
 ```
 spin = left left left left
@@ -48,11 +52,10 @@ turtle1 $ spin right
 
 # Combining movements
 
+## Sequenced movements
 
 We've already seen that by listing movements with a space in between, they'll be
 executed one after the other, with one movement per beat.
-
-## Sequenced movements
 
 To perform multiple movements in one beat, enclose them in square brackets:
 
@@ -62,7 +65,8 @@ beat 60
 turtle1 $ left [forward right forward] left
 ```
 
-You can also nest brackets, for even more speed!
+This "squishes" all the movements in the brackets into one beat. You can also 
+nest brackets, for even more speed!
 
 ```
 beat 60
@@ -70,13 +74,16 @@ beat 60
 turtle1 $ [[forward right] forward]
 ```
 
-At some point you will run into the limits of how fast the robot can move!
+At some point you will run into the limits of how fast the robot can move! If
+you're using the three dimensional Gazebo simulator, you may also notice the
+robot sliding (as this simulator models momentum and other physical properties).
 
 ## Parallel movements
 
-Movements can be composed in parallel by typing **||** in between. For example,
-if we tell the robot to go right and forward at the same time, its path will
-curve! Try it:
+Movements can be composed in parallel by typing **||** in between (look on the
+top right hand side of your keyboard. You may need to hold down the shift key.). 
+For example, if we tell the robot to go right and forward at the same time, its 
+path will curve! Try it:
 
 ```
 beat 60
