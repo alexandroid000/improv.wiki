@@ -1,25 +1,23 @@
 This tutorial will outline the movements and functions available in Improv and
 help get you started on creating your own dances!
 
-To get started, run `./improv.sh` in a terminal, and open
-`user_instructions.txt` in any text editor.
+If you don't have improv installed or don't know how to run the program, read through the [README](https://github.com/alexandroid000/improv)!
 
 # Basic Movements 
 
-When coding with Improv, you are designing a movement sequence for a robot (or
-multiple robots).
-
-The way to do this is to write the name of the robot(s) you're controlling, then
-put a dollar sign, then the movements you want. For example:
+Improv programs require at least two lines of code. The first is one where you specify the "beat" of the program - the number of top-level movements executed on the robot per minute. We recommend 30 beats per minute to start, so your program would start with
 
 ```
-beat 60
+beat 30
+```
 
+The only other required line is one where you specifically command the robot. In general, we write the robot's name, a dollar sign, and then the desired movements. The default robot name is `turtle1`, so the next line of your program could look like
+
+```
 turtle1 $ left right left
 ```
 
-`beat 60` tells the system how fast to perform movements. Try changing the
-number and seeing what happens!
+When you save your program with the `beat` command and the movement command, you should see your robot rotate left, then right, then left again.
 
 The basic movements, like `right` and `left`, are *hard-coded*: they translate
 into control instructions for the robot. All the basic movement available,
@@ -42,13 +40,10 @@ spin = left left left left
 turtle1 $ spin
 ```
 
-You can then use these variable names like you would regular movement
-primitives:
+Improv is an *interpreted* language, so you must define variables before they are used.
 
-```
-spin = left left left left
-turtle1 $ spin right
-```
+You can then use these variable names like you would regular movement
+primitives.
 
 # Combining movements
 
@@ -57,7 +52,7 @@ turtle1 $ spin right
 We've already seen that by listing movements with a space in between, they'll be
 executed one after the other, with one movement per beat.
 
-To perform multiple movements in one beat, enclose them in square brackets:
+To speed things up and perform multiple movements in one beat, enclose them in square brackets:
 
 ```
 beat 60
@@ -71,17 +66,17 @@ nest brackets, for even more speed!
 ```
 beat 60
 
-turtle1 $ [[forward right] forward]
+turtle1 $ left [[forward right] forward] left
 ```
 
 At some point you will run into the limits of how fast the robot can move! If
 you're using the three dimensional Gazebo simulator, you may also notice the
-robot sliding (as this simulator models momentum and other physical properties).
+robot sliding around if it goes too fast (as this simulator models momentum and other physical properties).
 
 ## Parallel movements
 
 Movements can be composed in parallel by typing **||** in between (look on the
-top right hand side of your keyboard. You may need to hold down the shift key.). 
+top right hand side of your keyboard for the vertical bar symbol. You may need to hold down the shift key.). 
 For example, if we tell the robot to go right and forward at the same time, its 
 path will curve! Try it:
 
@@ -91,7 +86,7 @@ beat 60
 turtle1 $ forward || right
 ```
 
-The shortest dance (dance taking the least number of beats) will
+The shortest movement (movement taking the least number of beats) on either side of the parallel operator will
 determine the overall length of the parallel movement, cutting off movements
 occuring after the end of the shortest. For example, in the following code, the
 `left` command will be ignored:
@@ -124,32 +119,23 @@ turtle1 $ (left left) || (forward forward)
 
 ## Repeat
 
-The **repeat** function can be used to repeatedly execute a dance, either
-infinitely or for a certain number of repetitions.
+The **repeat** function can be used to repeatedly execute a dance forever (if the first argument to `repeat` is a movement sequence) or for a certain number of repetitions (if the first argument is an integer and the second is a movement sequence).
 
-```
-Infinitely: repeat dance
-N repetitions: repeat N dance
-```
-
-For example, the following will make turtle1 and turtle2 repeatedly circle:
+For example, the following will make `turtle1` repeatedly circle forever:
 
 ```
 beat 60
 
 turtle1 $ repeat (forward || right)
-turtle2 $ repeat (forward || left)
 ```
-![](./images/tutorial9.png)\
 
-The following will make turtle1 and turtle2 both move in a square then stop:
+The following will make turtle1 move in a square then stop:
 
 ```
 beat 60
 
-turtle1 turtle2 $ repeat 4 [forward right]
+turtle1 $ repeat 4 [forward right]
 ```
-![](./images/tutorial10.png)\ ![](./images/tutorial11.png)\
 
 ## Retrograde
 
@@ -183,10 +169,6 @@ turtle1 $ reverse (forward right left)
 The **reflect** function will flip movements over a given (body-centered) axis. 
 Valid axis arguments to reflect are **XZ**, **XY**, and **YZ**.
 
-```
-reflect axis dance
-```
-
 For example, the following will make turtle1 move backwards while turning left:
 
 ```
@@ -196,3 +178,5 @@ turtle1 $ reflect XZ (repeat (forward || right))
 ```
 
 ![](./images/tutorial15.png)\ ![](./images/tutorial16.png)\
+
+Now you've learned all the basic commands in Improv! Have fun improvising!
