@@ -13,12 +13,12 @@ The way to do this is to write the name of the robot(s) you're controlling, then
 put a dollar sign, then the movements you want. For example:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ left right left
 ```
 
-`beat 60` tells the system how fast to perform movements. Try changing the
+`beat 30` tells the system how fast to perform movements. Try changing the
 number and seeing what happens!
 
 The basic movements, like `right` and `left`, are *hard-coded*: they translate
@@ -60,7 +60,7 @@ executed one after the other, with one movement per beat.
 To perform multiple movements in one beat, enclose them in square brackets:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ left [forward right forward] left
 ```
@@ -69,7 +69,7 @@ This "squishes" all the movements in the brackets into one beat. You can also
 nest brackets, for even more speed!
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ [[forward right] forward]
 ```
@@ -86,7 +86,7 @@ For example, if we tell the robot to go right and forward at the same time, its
 path will curve! Try it:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ forward || right
 ```
@@ -97,7 +97,7 @@ occuring after the end of the shortest. For example, in the following code, the
 `left` command will be ignored:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ forward || (right left)
 ```
@@ -106,7 +106,7 @@ We can combine the sequence and parallel functionality to move in an 'S' shape
 in one beat:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ [forward forward] || [right left]
 ```
@@ -135,7 +135,7 @@ N repetitions: repeat N dance
 For example, the following will make turtle1 and turtle2 repeatedly circle:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ repeat (forward || right)
 turtle2 $ repeat (forward || left)
@@ -145,7 +145,7 @@ turtle2 $ repeat (forward || left)
 The following will make turtle1 and turtle2 both move in a square then stop:
 
 ```
-beat 60
+beat 30 
 
 turtle1 turtle2 $ repeat 4 [forward right]
 ```
@@ -160,7 +160,7 @@ For example, the following will make turtle1 move right, then left, then
 backward:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ retrograde (forward right left)
 ```
@@ -173,7 +173,7 @@ For example, the following will make turtle1 move left, then right, then
 forward:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ reverse (forward right left)
 ```
@@ -190,7 +190,7 @@ reflect axis dance
 For example, the following will make turtle1 move backwards while turning left:
 
 ```
-beat 60
+beat 30 
 
 turtle1 $ reflect XZ (repeat (forward || right))
 ```
