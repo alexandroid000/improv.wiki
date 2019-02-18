@@ -1,25 +1,23 @@
 This tutorial will outline the movements and functions available in Improv and
 help get you started on creating your own dances!
 
-To get started, run `./improv.sh` in a terminal, and open
-`user_instructions.txt` in any text editor.
+If you don't have improv installed or don't know how to run the program, read through the [README](https://github.com/alexandroid000/improv)!
 
 # Basic Movements 
 
-When coding with Improv, you are designing a movement sequence for a robot (or
-multiple robots).
-
-The way to do this is to write the name of the robot(s) you're controlling, then
-put a dollar sign, then the movements you want. For example:
+Improv programs require at least two lines of code. The first is one where you specify the "beat" of the program - the number of top-level movements executed on the robot per minute. We recommend 30 beats per minute to start, so your program would start with
 
 ```
-beat 30 
+beat 30
+```
 
+The only other required line is one where you specifically command the robot. In general, we write the robot's name, a dollar sign, and then the desired movements. The default robot name is `turtle1`, so the next line of your program could look like
+
+```
 turtle1 $ left right left
 ```
 
-`beat 30` tells the system how fast to perform movements. Try changing the
-number and seeing what happens!
+When you save your program with the `beat` command and the movement command, you should see your robot rotate left, then right, then left again.
 
 The basic movements, like `right` and `left`, are *hard-coded*: they translate
 into control instructions for the robot. All the basic movement available,
@@ -42,13 +40,10 @@ spin = left left left left
 turtle1 $ spin
 ```
 
-You can then use these variable names like you would regular movement
-primitives:
+Improv is an *interpreted* language, so you must define variables before they are used.
 
-```
-spin = left left left left
-turtle1 $ spin right
-```
+You can then use these variable names like you would regular movement
+primitives.
 
 # Combining movements
 
@@ -57,10 +52,10 @@ turtle1 $ spin right
 We've already seen that by listing movements with a space in between, they'll be
 executed one after the other, with one movement per beat.
 
-To perform multiple movements in one beat, enclose them in square brackets:
+To speed things up and perform multiple movements in one beat, enclose them in square brackets:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ left [forward right forward] left
 ```
@@ -69,35 +64,35 @@ This "squishes" all the movements in the brackets into one beat. You can also
 nest brackets, for even more speed!
 
 ```
-beat 30 
+beat 30
 
-turtle1 $ [[forward right] forward]
+turtle1 $ left [[forward right] forward] left
 ```
 
 At some point you will run into the limits of how fast the robot can move! If
 you're using the three dimensional Gazebo simulator, you may also notice the
-robot sliding (as this simulator models momentum and other physical properties).
+robot sliding around if it goes too fast (as this simulator models momentum and other physical properties).
 
 ## Parallel movements
 
 Movements can be composed in parallel by typing **||** in between (look on the
-top right hand side of your keyboard. You may need to hold down the shift key.). 
+top right hand side of your keyboard for the vertical bar symbol. You may need to hold down the shift key.). 
 For example, if we tell the robot to go right and forward at the same time, its 
 path will curve! Try it:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ forward || right
 ```
 
-The shortest dance (dance taking the least number of beats) will
+The shortest movement (movement taking the least number of beats) on either side of the parallel operator will
 determine the overall length of the parallel movement, cutting off movements
 occuring after the end of the shortest. For example, in the following code, the
 `left` command will be ignored:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ forward || (right left)
 ```
@@ -106,7 +101,7 @@ We can combine the sequence and parallel functionality to move in an 'S' shape
 in one beat:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ [forward forward] || [right left]
 ```
@@ -124,32 +119,23 @@ turtle1 $ (left left) || (forward forward)
 
 ## Repeat
 
-The **repeat** function can be used to repeatedly execute a dance, either
-infinitely or for a certain number of repetitions.
+The **repeat** function can be used to repeatedly execute a dance forever (if the first argument to `repeat` is a movement sequence) or for a certain number of repetitions (if the first argument is an integer and the second is a movement sequence).
+
+For example, the following will make `turtle1` repeatedly circle forever:
 
 ```
-Infinitely: repeat dance
-N repetitions: repeat N dance
-```
-
-For example, the following will make turtle1 and turtle2 repeatedly circle:
-
-```
-beat 30 
+beat 30
 
 turtle1 $ repeat (forward || right)
-turtle2 $ repeat (forward || left)
 ```
-![](./images/tutorial9.png)\
 
-The following will make turtle1 and turtle2 both move in a square then stop:
+The following will make turtle1 move in a square then stop:
 
 ```
-beat 30 
+beat 30
 
-turtle1 turtle2 $ repeat 4 [forward right]
+turtle1 $ repeat 4 [forward right]
 ```
-![](./images/tutorial10.png)\ ![](./images/tutorial11.png)\
 
 ## Retrograde
 
@@ -160,7 +146,7 @@ For example, the following will make turtle1 move right, then left, then
 backward:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ retrograde (forward right left)
 ```
@@ -173,7 +159,7 @@ For example, the following will make turtle1 move left, then right, then
 forward:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ reverse (forward right left)
 ```
@@ -183,90 +169,14 @@ turtle1 $ reverse (forward right left)
 The **reflect** function will flip movements over a given (body-centered) axis. 
 Valid axis arguments to reflect are **XZ**, **XY**, and **YZ**.
 
-```
-reflect axis dance
-```
-
 For example, the following will make turtle1 move backwards while turning left:
 
 ```
-beat 30 
+beat 30
 
 turtle1 $ reflect XZ (repeat (forward || right))
 ```
 
 ![](./images/tutorial15.png)\ ![](./images/tutorial16.png)\
 
-# Multiple Turtles
-
-Right now, you can have up to four robots, named `turtle1`, `turtle2`,
-`turtle3`, and `turtle4`.
-
-`turtle1` will always launch in the center by default.
-
-To define any additional robots (or change their names), you will need to edit the file `mkDance` in
-the `improv` folder you cloned. The lines which specify where the robots start
-look like:
-
-```
-rosservice call /spawn POSX POSY ROTATION
-```
-
-So your `mkDance` file might look something like this:
-
-```
-echo "killing old node"
-pkill improv-exe
-echo "running new node"
-#rosservice call /reset
-rosservice call /spawn 5.5 7 1.57 "turtle2"
-rosservice call /spawn 5.5 8.5 3.14 "turtle3"
-stack exec -- improv-exe &
-```
-
-Which will result in a robot called `turtle1` facing right, a robot called `turtle2` facing down, and a robot called `turtle3` facing left.
-
-![tutorial1](./images/tutorial1.png)
-
-
-If you wanted to have just the one turtle, your file will look something like
-this:
-
-```
-echo "killing old node"
-pkill improv-exe
-echo "running new node"
-#rosservice call /reset
-stack exec -- improv-exe &
-
-```
-
-You can also comment and uncomment the line `rosservice call /reset`
-below depending on whether you want the simulation to reset or continue 
-when you edit and save the `user_instructions` file:
-
-If you make new robot names other than `turtle1`, `turtle2`, or `turtle3`,
-you will need to add the names to the `src/Parser.hs` file by editing the 
-following line:
-
-```
-channelNames = Map.fromList [
-                ("turtle1", core)
-              , ("turtle2", core)
-              , ("turtle3", core)]
-```
-
-So for example, if you wanted to add a robot named `peanut`, this line would
-become:
-
-```
-channelNames = Map.fromList [
-                ("turtle1", core)
-              , ("turtle2", core)
-              , ("turtle3", core)
-              , ("peanut", core)]
-```
-
-You would also need to change the name in the `mkDance` file.
-
-You could then use `peanut` to refer to a robot when writing your Improv code.
+Now you've learned all the basic commands in Improv! Have fun improvising!
